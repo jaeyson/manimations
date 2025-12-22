@@ -1,0 +1,14 @@
+name: Lint
+
+on:
+  pull_request:
+    branches: ["staging"]
+  push:
+    branches: ["staging"]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: psf/black@stable
