@@ -2,9 +2,9 @@ name: Lint
 
 on:
   pull_request:
-    branches: ["staging"]
+    branches: ["main"]
   push:
-    branches: ["staging"]
+    branches: ["main"]
 
 jobs:
   lint:
@@ -12,3 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: psf/black@stable
+        with:
+          options: "--check --verbose"
+          src: "./src"
